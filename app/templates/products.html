@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Products</h1>
+    <nav><a href="/">Home</a> | <a href="/products">Products</a> | <a href="/cart">Cart</a></nav>
+  </header>
+  <main class="container products-grid">
+    {% for it in items %}
+    <article class="card">
+      <h3>{{ it.name }}</h3>
+      <p>Price: ${{ it.price }}</p>
+      <button class="add-btn" data-name="{{ it.name }}" data-price="{{ it.price }}">Add to cart</button>
+    </article>
+    {% endfor %}
+  </main>
+  <footer>© 2025 E-Commerce</footer>
+</body>
+</html>
